@@ -2,11 +2,11 @@
 
 Mach: coloring, the language server, build, run, test and debug. A [mide](https://github.com/briar-systems/mide) extension.
 
-It may start: mach. mide names these when it asks before installing. It needs mide 0.5.0 or later.
+It may start: mach. mide names these when it asks before installing. It needs mide 0.7.0 or later.
 
-## Runs
+## Tasks
 
-Each program the project builds, a `bin` artifact in `mach.toml`, is offered as a run named as its artifact, in `Run: Choose What Runs` (`Alt+F5`). It starts the program mach says that artifact writes, for the manifest's default target and profile: a `target` or `profile` setting waits on briar-systems/mach#5470. The one the `artifact` setting names is chosen, or else the manifest's default artifact, or else the only one, until you choose another. The list is read again as `mach.toml` is saved.
+Each program the project builds, a `bin` artifact in `mach.toml`, is offered as a task of the run group named as its artifact, in `Run: Choose What Runs` (`Alt+F5`) and the Tasks view. It needs `build`, and starts what that build wrote of the artifact, so it follows the `target` and `profile` settings. The one the `artifact` setting names is chosen, or else the manifest's default artifact, or else the only one, until you choose another. The list is read again as `mach.toml` is saved. It needs mach 8.18.0 or later, whose build names each file it writes by its artifact.
 
 ## Installing
 
