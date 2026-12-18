@@ -1,6 +1,6 @@
 id      = "mach"
 name    = "Mach"
-version = "0.2.0"
+version = "0.3.0"
 about   = "Mach: coloring, the language server, build, run, test and debug"
 mide    = "0.5.0"
 runs    = ["mach"]
