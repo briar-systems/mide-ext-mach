@@ -6,7 +6,7 @@ It may start: mach. mide names these when it asks before installing. It needs mi
 
 ## Runs
 
-Each program the project builds, a `bin` artifact in `mach.toml`, is offered as a run named as its artifact, in `Run: Choose What Runs` (`Alt+F5`). It starts what the last build wrote for that artifact, which takes a mach whose build report names each output's artifact (briar-systems/mach#5465), from the release after 8.17.1. The one the `artifact` setting names, or the only one, is chosen until you choose another. The list is read again as `mach.toml` is saved.
+Each program the project builds, a `bin` artifact in `mach.toml`, is offered as a run named as its artifact, in `Run: Choose What Runs` (`Alt+F5`). It starts the program mach says that artifact writes, for the manifest's default target and profile: a `target` or `profile` setting waits on briar-systems/mach#5470. The one the `artifact` setting names is chosen, or else the manifest's default artifact, or else the only one, until you choose another. The list is read again as `mach.toml` is saved.
 
 ## Installing
 

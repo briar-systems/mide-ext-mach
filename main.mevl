@@ -52,7 +52,6 @@ language.add(language.spec{
             help: "help",
             manifest: "mach.toml",
             built_when: "record=summary",
-            built: "built[0].out",
             outputs: "built",
             output_name: "artifact",
             output_path: "out",
@@ -62,8 +61,8 @@ language.add(language.spec{
 })
 
 # the programs the project builds, from what mach says of its manifest: a run for each bin
-# artifact, named as it is, which starts what the last build wrote for it. the one artifact
-# setting names, or the only one, is chosen until another is
+# artifact, named as it is, which starts the program mach says it writes. the one the
+# artifact setting names is chosen, or else the manifest's default, or else the only one
 fun offer() do
     var folder: str = editor.folder()
     if folder == "" do ret end
@@ -71,18 +70,20 @@ fun offer() do
     process.run(process.spec{
         run: [compiler, "project", "info", folder, "--report", "lines"],
         done: fun(code: num, out: str, errs: str) do
-            var bins: []str = []
+            var bins: [][]str = []
             if code == 0 do
                 # mach writes its report's records where it writes its errors
                 for l in text.split(out + "\n" + errs, "\n") do
                     var f: []str = text.split(l, "\t")
-                    if f[1] == "artifact" and field(f, "kind") == "bin" do bins.push(field(f, "name")) end
+                    if f[1] == "artifact" and field(f, "kind") == "bin" do bins.push(f) end
                 end
             end
             var chosen: str = setting.get("artifact")
             var runs: []language.offered = []
-            for name in bins do
-                runs.push(language.offered{name: name, artifact: name, default: name == chosen or bins.len == 1})
+            for f in bins do
+                var name: str = field(f, "name")
+                var first: bool = name == chosen or (chosen == "" and (field(f, "default") == "true" or bins.len == 1))
+                runs.push(language.offered{name: name, program: field(f, "out"), default: first})
             end
             language.offer(runs)
         end,
