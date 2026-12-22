@@ -14,6 +14,8 @@ kkk kkk ffff.    . ttt.     . ..tt. ttt .
     kkk ccc. ttttt . nnnn.
     var p: Point   = Point{x: 1, y: 2.5};
     kkk  . ttttt   . ttttt. . n.  . nnn..
+    val half: bf16 = 0.25bf16;
+    kkk     . tttt . nnnnnnnn.
     val s: str     =
     kkk  . ttt     .
         \\two lines # not a comment
