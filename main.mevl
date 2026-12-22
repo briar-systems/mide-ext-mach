@@ -21,7 +21,7 @@ language.add(language.spec{
     roots: ["mach.toml"],
     syntax: language.syntax{
         keywords: ["use", "fwd", "pub", "val", "var", "def", "rec", "uni", "tag", "fun", "ext", "test", "if", "or", "for", "brk", "cnt", "ret", "fin", "sel", "asm"],
-        types: ["u1", "u8", "u16", "u32", "u64", "u128", "u256", "u512", "i8", "i16", "i32", "i64", "i128", "i256", "i512", "f16", "f32", "f64", "ptr", "bool", "usize", "isize", "char", "str"],
+        types: ["u1", "u8", "u16", "u32", "u64", "u128", "u256", "u512", "i8", "i16", "i32", "i64", "i128", "i256", "i512", "f16", "bf16", "f32", "f64", "ptr", "bool", "usize", "isize", "char", "str"],
         constants: ["nil", "true", "false"],
         regions: [
             language.region{open: "#[", close: "]", class: "attribute"},

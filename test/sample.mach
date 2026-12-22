@@ -6,6 +6,7 @@ use std.types.size.usize;
 pub fun main(argc: i64, argv: **u8) i64 {
     val MAX: usize = 0x10;
     var p: Point   = Point{x: 1, y: 2.5};
+    val half: bf16 = 0.25bf16;
     val s: str     =
         \\two lines # not a comment
         \\of text
