@@ -60,17 +60,15 @@ language.add(language.spec{
     test: language.tool{run: ['{compiler}', "test", ".", which[1], which[2], which[3]]},
 })
 
-# the programs the project builds, from what mach says of its manifest: a run task for each
+# the programs the project in a folder builds, from what mach says of its manifest: a run task for each
 # bin artifact the chosen target and profile build, named as it is, which builds and then
 # starts what the build wrote of that artifact. the one the artifact setting names is chosen,
 # or else the manifest's default, or else the only one
-fun offer() do
-    var folder: str = editor.folder()
-    if folder == "" do ret end
-    var line: []str = [setting.get("compiler"), "project", "info", folder, "--report", "lines"]
+fun offer(folder: str) do
+    var line: []str = [setting.get("compiler", folder), "project", "info", folder, "--report", "lines"]
     # mach gives an artifact its out only when the selection builds it
     for pair in [["-t", "target"], ["-p", "profile"]] do
-        var value: str = setting.get(pair[2])
+        var value: str = setting.get(pair[2], folder)
         if value != "" do
             line.push(pair[1])
             line.push(value)
@@ -87,14 +85,17 @@ fun offer() do
                     if f[1] == "artifact" and field(f, "kind") == "bin" and field(f, "out") != "" do bins.push(f) end
                 end
             end
-            var chosen: str = setting.get("artifact")
+            var chosen: str = setting.get("artifact", folder)
             var found: []language.offered = []
             for f in bins do
                 var name: str = field(f, "name")
                 var first: bool = name == chosen or (chosen == "" and (field(f, "default") == "true" or bins.len == 1))
                 found.push(language.offered{name: name, artifact: name, needs: ["build"], group: "run", default: first})
             end
-            language.offer(found)
+            # it may have left the project by now
+            for f in editor.folders() do
+                if f == folder do language.offer(found, folder) end
+            end
         end,
     })
 end
@@ -107,8 +108,13 @@ fun field(f: []str, key: str) str do
     ret ""
 end
 
-offer()
+fun offer_all() do
+    for f in editor.folders() do offer(f) end
+end
+
+offer_all()
 event.on("save", fun(path: str) do
-    if text.ends(path, "/mach.toml") do offer() end
+    if text.ends(path, "/mach.toml") do offer_all() end
 end)
-event.on("settings", fun(path: str) do offer() end)
+event.on("settings", fun(path: str) do offer_all() end)
+event.on("folders", fun(path: str) do offer_all() end)
