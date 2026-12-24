@@ -2,7 +2,7 @@
 
 Mach: coloring, the language server, build, run, test and debug. A [mide](https://github.com/briar-systems/mide) extension.
 
-It may start: mach. mide names these when it asks before installing. It needs mide 0.7.0 or later.
+It may start: mach. mide names these when it asks before installing. It needs mide 0.19.0 or later.
 
 ## Tasks
 
